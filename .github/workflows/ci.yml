@@ -8,27 +8,38 @@ permissions:
   contents: read
 
 env:
-  # The dockitchen commit this workspace is replayed with (the product's examples branch).
-  DOCKITCHEN_REF: v0.0.10
+  # The dockitchen commit this workspace is replayed with (the product's step-2-3 branch until 0.0.11).
+  DOCKITCHEN_REF: da55924735d6d1067e8e6092ff63fe972985870a
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   replay:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: webfactory/ssh-agent@v0.9.0
+      - name: Check out DocKitchen (the Action and the product)
+        uses: actions/checkout@v4
         with:
-          ssh-private-key: |
-            ${{ secrets.DOCKITCHEN_DEPLOY_KEY }}
-      - uses: astral-sh/setup-uv@v6
-      - name: Install dockitchen
-        run: uv tool install "git+https://github.com/DataKitchen/dockitchen.git@${DOCKITCHEN_REF}"
+          repository: DataKitchen/dockitchen
+          ref: ${{ env.DOCKITCHEN_REF }}
+          ssh-key: ${{ secrets.DOCKITCHEN_DEPLOY_KEY }}
+          path: .dockitchen-action
+          persist-credentials: false
+      - name: Install DocKitchen and run the template tests
+        uses: ./.dockitchen-action
+        with:
+          mode: test
       - run: dockitchen doctor
       - name: Check the pack's outside plugin
         run: dockitchen plugin check larder-terms
@@ -39,13 +50,14 @@ jobs:
       - run: dockitchen library
       - name: Pack tests
         working-directory: org/dockitchen-labs
-        run: uv run --with pytest --with "git+https://github.com/DataKitchen/dockitchen.git@${DOCKITCHEN_REF}" pytest -q
+        run: uv run --with pytest --with "$GITHUB_WORKSPACE/.dockitchen-action" pytest -q
       - name: Build the site
         run: dockitchen site build --library .dockitchen/library
       - name: First run (clone the example into a fresh home)
         run: |
           mkdir -p "$RUNNER_TEMP/home"
           export HOME="$RUNNER_TEMP/home"
+          export USERPROFILE="$RUNNER_TEMP/home"
           DOCKITCHEN_EXAMPLE_URL="$GITHUB_WORKSPACE" dockitchen clone example-site
           cd "$RUNNER_TEMP/home/example-site"
           dockitchen doctor

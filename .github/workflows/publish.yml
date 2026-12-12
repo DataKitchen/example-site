@@ -1,0 +1,44 @@
+name: publish
+
+# Publishes the waiting publish requests (docs/<doc>/publish_requests/): on a push that adds one, once a day, or by
+# hand. One commit per request, pushed to main.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/*/publish_requests/**"]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+env:
+  # The dockitchen commit the requests are published with (the same as ci.yml's).
+  DOCKITCHEN_REF: da55924735d6d1067e8e6092ff63fe972985870a
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check out DocKitchen (the Action and the product)
+        uses: actions/checkout@v4
+        with:
+          repository: DataKitchen/dockitchen
+          ref: ${{ env.DOCKITCHEN_REF }}
+          ssh-key: ${{ secrets.DOCKITCHEN_DEPLOY_KEY }}
+          path: .dockitchen-action
+          persist-credentials: false
+      - name: Publish the waiting requests
+        uses: ./.dockitchen-action
+        with:
+          mode: publish
+          git-name: DocKitchen Labs
+          git-email: labs@example.com
