@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DOCKITCHEN_REF: 87a42e075e6c4ff9af2ec539006dc9caf0dc3c7c
+  DOCKITCHEN_REF: c2d5bc667bbb63105bddafa41a3a1ec015f3901e
 
 jobs:
   pages:

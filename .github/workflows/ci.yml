@@ -9,9 +9,7 @@ permissions:
 
 env:
   # The dockitchen commit this workspace is replayed with (the product's examples branch).
-  DOCKITCHEN_REF: 87a42e075e6c4ff9af2ec539006dc9caf0dc3c7c
-  # CI replays recorded answers and never calls a model; with the fake writer `doctor` needs no claude CLI.
-  WRITER_BACKEND: fake
+  DOCKITCHEN_REF: c2d5bc667bbb63105bddafa41a3a1ec015f3901e
 
 jobs:
   replay:
