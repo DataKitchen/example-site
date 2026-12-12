@@ -7,8 +7,18 @@ cd "$(dirname "$0")/.."
 dest=../example-org
 msg=${1:-"Sync the pack from example-site"}
 [ -d "$dest/.git" ] || { echo "no git repo at $dest; clone DataKitchen/example-org there first" >&2; exit 1; }
+origin=$(git -C "$dest" remote get-url origin 2>/dev/null || true)
+case "$origin" in
+  *DataKitchen/example-org.git|*/example-org) ;;
+  *) echo "$dest's origin is '${origin:-none}', not DataKitchen/example-org; clone DataKitchen/example-org there first" >&2
+     exit 1 ;;
+esac
+if [ -n "$(git -C "$dest" status --porcelain)" ]; then
+  echo "$dest has uncommitted changes; commit or discard them there first (git -C $dest status)" >&2
+  exit 1
+fi
 rsync -a --delete --exclude .git --exclude LICENSE --exclude .leaks-allow --exclude .github --exclude __pycache__ \
-  --exclude .venv --exclude .pytest_cache org/dockitchen-labs/ "$dest/"
+  --exclude .venv --exclude .pytest_cache --exclude uv.lock org/dockitchen-labs/ "$dest/"
 cd "$dest"
 git add -A
 if git diff --cached --quiet; then
