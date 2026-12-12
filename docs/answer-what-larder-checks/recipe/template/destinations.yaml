@@ -1,0 +1,11 @@
+- name: labs-site
+  label: DocKitchen Labs website
+  runs: claude-session
+  how: site_page
+  settings:
+    section: answers
+  requires:
+  - section:answer
+  republish: ''
+  description: 'A page on the example website: a Markdown file in the workspace''s
+    site_repo, committed by a person'

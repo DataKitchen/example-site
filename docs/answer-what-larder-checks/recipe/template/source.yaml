@@ -1,0 +1,14 @@
+template: answer-page
+version: 1
+label: Larder answer page
+commit: cb3ba19
+hash_schema: 1
+legacy: false
+adopted_after: seed
+mode: new
+adopted_at: '2026-12-11T20:36:33-05:00'
+parts:
+  answer-page/brief.md: 28a4923b05d5
+  answer-page/shape.md: 0d001fde2d2e
+  _shared/labs.md: 176932c70316
+template_hash: f74661969374
