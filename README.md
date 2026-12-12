@@ -33,13 +33,12 @@ or draft the brief-only answer page.
 ## How these documents were made
 
 `tools/record.sh` made all three, from the briefs in `tools/briefs/` (one YAML file of template inputs per
-document), with one commit per action. It ran these commands and made about 16 model calls in all (the exact
-counts are filled in after the recording):
+document), with one commit per action. It ran these commands and made 16 model calls in all:
 
 | Document | Commands | Model calls |
 |---|---|---|
-| `answer-what-larder-checks` | `new --template answer-page --inputs-file`, `add draft`, `run` (the draft, review round 1, the meta-review and its apply step), `add review --after <apply step> --reviewers ...`, `run` (round 2), `add publish --publisher site_page --set section=answers --set slug=what-does-larder-check --set date=2026-12-12`, `publish` | about 6 + 5 |
-| `release-notes-larder-1-4` | `new --template release-notes --inputs-file`, `add draft`, `run` (the draft and review round 1; the template's meta-review is off), `meta-review` (the picks are written to `meta/`, not applied) | about 4 + 1 |
+| `answer-what-larder-checks` | `new --template answer-page --inputs-file`, `add draft`, `run` (the draft, review round 1, the meta-review and its apply step), `add review --after <apply step> --reviewers ...`, `run` (round 2), `add publish --publisher site_page --set section=answers --set slug=what-does-larder-check --set date=2026-12-12`, `publish` | 6 + 5 = 11 |
+| `release-notes-larder-1-4` | `new --template release-notes --inputs-file`, `add draft`, `run` (the draft and review round 1; the template's meta-review is off), `meta-review` (the picks are written to `meta/`, not applied) | 4 + 1 = 5 |
 | `answer-run-larder-in-ci` | `new --template answer-page --inputs-file` | 0 |
 
 The two templates are in `templates/`. `answer-page` extends the pack's `answer-base`; `release-notes` stands
