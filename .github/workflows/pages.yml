@@ -1,0 +1,46 @@
+name: pages
+
+# Off until the site goes public (step 2.7): the job runs only when the repo variable PAGES_ENABLED is 'true'.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  DOCKITCHEN_REF: 1d8198b621aa7206cc664358ab0a3a6debfee336
+
+jobs:
+  pages:
+    if: ${{ vars.PAGES_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: |
+            ${{ secrets.DOCKITCHEN_DEPLOY_KEY }}
+      - uses: astral-sh/setup-uv@v6
+      - name: Install dockitchen
+        run: uv tool install "git+https://github.com/DataKitchen/dockitchen.git@${DOCKITCHEN_REF}"
+      - run: dockitchen library
+      - name: Build _site
+        run: >-
+          uv run --no-project --with markdown==3.7 --with pyyaml==6.0.2
+          --with "git+https://github.com/DataKitchen/dockitchen.git@${DOCKITCHEN_REF}"
+          python org/dockitchen-labs/tools/build_site.py --library .dockitchen/library --check-published docs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

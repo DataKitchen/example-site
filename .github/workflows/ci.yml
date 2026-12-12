@@ -1,0 +1,68 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+env:
+  # The dockitchen commit this workspace is replayed with (the product's examples branch).
+  DOCKITCHEN_REF: 1d8198b621aa7206cc664358ab0a3a6debfee336
+
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: |
+            ${{ secrets.DOCKITCHEN_DEPLOY_KEY }}
+      - uses: astral-sh/setup-uv@v6
+      - name: Install dockitchen
+        run: uv tool install "git+https://github.com/DataKitchen/dockitchen.git@${DOCKITCHEN_REF}"
+      - run: dockitchen doctor
+      - run: dockitchen check-replay
+      - name: Show each template
+        run: for t in templates/*/; do dockitchen template show "$(basename "$t")"; done
+      - run: dockitchen canvases
+      - run: dockitchen library
+      - name: Pack tests
+        working-directory: org/dockitchen-labs
+        run: uv run --with pytest --with "git+https://github.com/DataKitchen/dockitchen.git@${DOCKITCHEN_REF}" pytest -q
+      - name: Build the site and check the published pages
+        run: >-
+          uv run --no-project --with markdown==3.7 --with pyyaml==6.0.2
+          --with "git+https://github.com/DataKitchen/dockitchen.git@${DOCKITCHEN_REF}"
+          python org/dockitchen-labs/tools/build_site.py --library .dockitchen/library --check-published docs
+      - name: First run (clone the example into a fresh home)
+        run: |
+          mkdir -p "$RUNNER_TEMP/home"
+          export HOME="$RUNNER_TEMP/home"
+          DOCKITCHEN_EXAMPLE_URL="$GITHUB_WORKSPACE" dockitchen clone example-site
+          cd "$RUNNER_TEMP/home/example-site"
+          dockitchen doctor
+          dockitchen check-replay
+
+  leaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: |
+            ${{ secrets.DOCKITCHEN_DEPLOY_KEY }}
+      - uses: astral-sh/setup-uv@v6
+      - name: Install dockitchen
+        run: uv tool install "git+https://github.com/DataKitchen/dockitchen.git@${DOCKITCHEN_REF}"
+      - name: Leak gate
+        env:
+          DOCKITCHEN_LEAK_WORDS: ${{ secrets.DOCKITCHEN_LEAK_WORDS }}
+        run: dockitchen leaks . --history
