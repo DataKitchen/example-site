@@ -43,7 +43,7 @@ def test_base_template_valid():
         assert (PACK / "templates" / "answer-base" / f).is_file()
     from dockitchen.engine.templates_lib import load_destination
     d = load_destination("labs-site")
-    assert d["how"] == "website" and d["runs"] == "claude-session" and d["requires"] == ["section:answer"]
+    assert d["how"] == "website" and d["runs"] == "server-queue" and d["requires"] == ["section:answer"]
 
 
 def test_pack_defines_no_publisher():

@@ -5,3 +5,4 @@ docs/*/graph.md
 docs/*/flow/
 _site/
 __pycache__/
+.dockitchen-action/
