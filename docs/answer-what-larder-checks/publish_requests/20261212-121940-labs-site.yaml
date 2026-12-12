@@ -5,6 +5,10 @@ settings:
   date: '2026-12-12'
 requested_by: labs
 requested_at: '2026-12-12T12:19:40-05:00'
-step: s261212014005-labs
+step: s261212171951-dockitchen
 doc_sha: d4384dc2f04b
-status: pending
+status: done
+path: site/answers/what-does-larder-check.md
+webp_note: null
+overwrote: null
+processed_at: '2026-12-12T12:19:52-05:00'

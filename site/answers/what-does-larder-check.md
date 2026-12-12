@@ -1,6 +1,7 @@
 ---
 title: What does Larder check in a runbook?
 date: 2026-12-12
+description: Larder checks that the commands in your runbooks still run. It treats each `##` heading in a Markdown file as a step, runs that step's shell code…
 doc: answer-what-larder-checks
 ---
 
