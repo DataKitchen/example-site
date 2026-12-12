@@ -1,0 +1,12 @@
+lock: 1
+template:
+  name: release-notes
+  version: 1
+  snapshot: recipe/template
+  hash: b0f0cf39da70
+personas:
+  reviewers/business-reader: f1919911b66e
+  reviewers/editor: 3ecf997472aa
+  reviewers/technical-reader: b18a41cbc6f7
+destinations: {}
+saved_with: dockitchen 0.0.9

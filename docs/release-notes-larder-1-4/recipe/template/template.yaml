@@ -1,0 +1,33 @@
+name: release-notes
+label: Larder release notes
+description: What changed in one Larder version and how to upgrade, for the people
+  who run it.
+version: 1
+inputs:
+- key: version
+  label: The Larder version
+  type: line
+  required: true
+- key: changes
+  label: The changes, from the fact sheet
+  type: text
+  required: true
+brief: release-notes/brief.md
+include:
+- _shared/labs.md
+rules:
+- The first sentence names Larder and the version.
+- Use only facts from the brief and _shared/labs.md.
+shape:
+  required:
+  - section:highlights
+  - section:upgrade
+  guidance: release-notes/shape.md
+review:
+  panel:
+  - business-reader
+  - technical-reader
+  - editor
+  meta:
+    auto: false
+destinations: []

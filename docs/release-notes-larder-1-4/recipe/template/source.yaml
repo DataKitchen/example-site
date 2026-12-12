@@ -1,0 +1,14 @@
+template: release-notes
+version: 1
+label: Larder release notes
+commit: a3f1b52
+hash_schema: 1
+legacy: false
+adopted_after: seed
+mode: new
+adopted_at: '2026-12-11T20:40:06-05:00'
+parts:
+  release-notes/brief.md: a85995b117f9
+  release-notes/shape.md: af92847ca089
+  _shared/labs.md: 176932c70316
+template_hash: 2f3c050fd9d8
