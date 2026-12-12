@@ -57,6 +57,22 @@ def test_site_page_refuses_other_docs_file(tmp_path):
     publish(tmp_path)    # the same document may publish again
 
 
+@pytest.mark.parametrize("over", [{"slug": "../x"}, {"slug": "A b"}, {"slug": ""}, {"section": "blog"},
+                                  {"section": None}, {"date": None}, {"doc_root": ""}])
+def test_site_page_refuses_bad_settings(tmp_path, over):
+    with pytest.raises(ValueError):
+        publish(tmp_path, **over)
+    assert not (tmp_path / "site").exists()
+
+
+def test_site_page_second_publish_is_identical(tmp_path):
+    publish(tmp_path)
+    f = tmp_path / "site" / "answers" / "slow-step.md"
+    first = f.read_bytes()
+    publish(tmp_path)
+    assert f.read_bytes() == first
+
+
 @pytest.mark.parametrize("ref", ["reviewers/business-reader", "reviewers/technical-reader", "reviewers/editor",
                                  "judges/meta-reviewer", "writers/writing-editor"])
 def test_personas_load(ref):
@@ -120,3 +136,46 @@ def test_build_site_renders_index(tmp_path):
     index = (out / "index.html").read_text()
     assert 'href="/answers/a/"' in index and 'href="/answers/b/"' in index
     assert "Why A?" in index and "<table>" in (out / "answers" / "b" / "index.html").read_text()
+
+
+def _published_doc(root, name, runs, slug="q", step="s2", path="answers/q.md", text="# Q one?\n\n## Answer\n\nYes.\n"):
+    for r in runs:
+        d = root / "docs" / name / "build" / step / "runs" / r
+        d.mkdir(parents=True)
+        (d / "document.md").write_text(text if r == runs[-1] or r.startswith("10") else "# Old?\n\n## Answer\n\nNo.\n")
+    (root / "docs" / name / "published.json").write_text(
+        json.dumps({"site_page": {"path": path, "slug": slug, "step": step, "at": "x"}}))
+
+
+def _site_file(root, text, name="d1", slug="q"):
+    f = root / "site" / "answers" / f"{slug}.md"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f"---\ntitle: Q one?\ndate: 2026-11-03\ndoc: {name}\n---\n\n{text}")
+    return f
+
+
+def test_check_published_orders_runs_by_number(tmp_path):
+    _published_doc(tmp_path, "d1", ["003", "9-ana-261201100000", "10-ana-261202100000"])
+    f = _site_file(tmp_path, "## Answer\n\nYes.\n")
+    cp = _build_site().check_published
+    assert cp(tmp_path / "site", tmp_path / "docs") == []
+    f.write_text(f.read_text() + "edited\n")
+    assert len(cp(tmp_path / "site", tmp_path / "docs")) == 1
+
+
+def test_check_published_flags_missing_record_and_other_slug(tmp_path):
+    _published_doc(tmp_path, "d1", ["1-ana-261201100000"])
+    _site_file(tmp_path, "## Answer\n\nYes.\n", name="nodoc", slug="z")
+    _site_file(tmp_path, "## Answer\n\nYes.\n", slug="other")     # d1 published q, not other
+    bad = _build_site().check_published(tmp_path / "site", tmp_path / "docs")
+    assert len(bad) == 2 and all("no publish run" in b for b in bad)
+
+
+def test_build_site_layout_is_single_pass(tmp_path):
+    site = tmp_path / "site"
+    site.mkdir()
+    (site / "_layout.html").write_text("<title>{{title}}</title>{{content}}")
+    (site / "index.md").write_text("# Home\n\nWrite {{title}} in a page.\n")
+    _build_site().build(site, tmp_path / "out")
+    page = (tmp_path / "out" / "index.html").read_text()
+    assert "<title>Home</title>" in page and "Write {{title}} in a page." in page

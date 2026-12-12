@@ -32,9 +32,8 @@ def _default_repo() -> Path:
 
 def _front(path: Path) -> dict:
     text = path.read_text()
-    if not text.startswith("---"):
-        return {}
-    return yaml.safe_load(text.split("---", 2)[1]) or {}
+    m = re.match(r"\A---\n(.*?)\n---\n", text, re.S)
+    return (yaml.safe_load(m.group(1)) or {}) if m else {}
 
 
 def site_page(doc: Document, settings: dict) -> PublishResult:
@@ -47,6 +46,8 @@ def site_page(doc: Document, settings: dict) -> PublishResult:
         raise ValueError("site_page needs setting: date (YYYY-MM-DD)")
     date = datetime.date.fromisoformat(str(settings["date"]))
     name = Path(settings["doc_root"]).name if settings.get("doc_root") else str(settings.get("doc") or "")
+    if not name:
+        raise ValueError("site_page needs to know the document: no doc_root or doc setting")
     title = next((e.text.strip() for e in doc.elements if e.kind == "title"), "")
     if not title:
         raise ValueError("site_page needs a document with a title")
@@ -58,7 +59,7 @@ def site_page(doc: Document, settings: dict) -> PublishResult:
         if other != name:
             raise FileExistsError(f"refusing to overwrite {path}: it belongs to document {other!r}, not {name!r}")
     body = Document([e for e in doc.elements if e.kind != "title"]).render(markers=False).strip("\n")
-    front = yaml.safe_dump({"title": title, "date": date, "doc": name}, sort_keys=False, allow_unicode=True)
+    front = yaml.safe_dump({"title": title, "date": date, "doc": name}, sort_keys=False, allow_unicode=True, width=10**6)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(f"---\n{front}---\n\n{body}\n")
     return PublishResult(target="labs-site", record={"path": f"{section}/{slug}.md", "url": f"/{section}/{slug}/"})
