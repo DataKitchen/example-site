@@ -9,7 +9,7 @@ permissions:
 
 env:
   # The dockitchen commit this workspace is replayed with (the product's step-2-3 branch until 0.0.11).
-  DOCKITCHEN_REF: da55924735d6d1067e8e6092ff63fe972985870a
+  DOCKITCHEN_REF: 4c363d6c9d9f10f51d10a277ee4f32a57fc0a2b2
 
 defaults:
   run:
