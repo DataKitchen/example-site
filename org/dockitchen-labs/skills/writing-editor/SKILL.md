@@ -288,7 +288,7 @@ Blog posts get their own section above. These are the rest, and some of them ove
 
 ### Release notes
 
-Release notes report facts, so the opinion budget in rule 12 drops and rule 9 changes shape: the story is the problem the release fixes, stated in the first lines, not an anecdote. State the product, the version, and the date in the first sentence. A table or a short list is fine for the changes (this relaxes rule 2 for the list itself), and the prose around it follows Part 1. Put anything that can break an upgrade under its own heading, with the one command or setting that fixes it. Never bury a breaking change in a list of improvements.
+Release notes report facts, so the opinion budget in rule 12 drops and rule 9 changes shape: the story is the problem the release fixes, stated in the first lines, not an anecdote. Release notes are the changelog; a release post that announces a version to readers follows the edge case "Product announcements and release posts" instead, where rule 9 holds in full. State the product, the version, and the date in the first sentence. A table or a short list is fine for the changes (this relaxes rule 2 for the list itself), and the prose around it follows Part 1. Put anything that can break an upgrade under its own heading, with the one command or setting that fixes it. Never bury a breaking change in a list of improvements.
 
 ### Social posts
 
@@ -363,7 +363,7 @@ Is there one true, specific thing that happened, or a marked slot asking for one
 
 **Product announcements and release posts.** A different shape from an argument post. What changes: tables are fine and often the clearest way to carry a list of changes or a spec, so rule 2 relaxes for the table itself and holds for the prose around it. The opinion budget in rule 12 drops, because the post is reporting a fact rather than arguing a position. Rule 9 still holds in full: open on the specific failure the feature exists to catch, not on the feature. State the version, the date, and where it is available, plainly, once.
 
-Two things a release post owes the reader. **A "what this won't tell you" section**, naming the limits of the thing you just shipped. This is where rule 12 goes in an announcement, and it is the strongest trust move available: a check that passes only when every command exits 0 should say that it cannot tell whether the command did the right thing. **One CTA, not three.** A free version, a paid version, and services stacked as three consecutive sections read as a committee. Pick the one that fits the reader you wrote the post for and let the others be a sentence.
+Two things a release post owes the reader. **A "what this won't tell you" section**, naming the limits of the thing you just shipped. This is where rule 12 goes in an announcement, and it is the strongest trust move available: a check that passes only when every command exits 0 should say that it cannot tell whether the command did the right thing. **One CTA, not three.** An install link, a demo, and a contact form stacked as three consecutive sections read as a committee. Pick the one that fits the reader you wrote the post for and let the others be a sentence.
 
 **Direct quotes from other sources.** Don't edit. Flag in the report.
 

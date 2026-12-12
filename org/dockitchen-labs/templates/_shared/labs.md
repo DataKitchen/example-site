@@ -50,7 +50,7 @@ Larder 1.4 (released 2026-12-10):
 - `--format junit` writes the results as a JUnit XML report (to `larder-report.xml`, or the path given with
   `--output`), which most CI systems show as a test report. The default format is still plain text.
 - Step timeouts: a code block can set `timeout=<seconds>` in its info string (` ```sh timeout=600 `). The default
-  timeout is now 300 seconds per step. A step that runs longer fails and is reported as timed out.
+  timeout is now 300 seconds per step. A step that runs longer fails and is reported as timed out. The `--timeout <seconds>` flag sets the limit for a whole run; `0` turns it off.
 - `--env-file <path>` passes the variables in a file into the sandbox. Their values never appear in the report.
 - Fixed: when a command's output did not end with a newline, its last line ran into the next line of the report.
 - Upgrade: `pipx upgrade larder`.
