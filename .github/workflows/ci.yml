@@ -30,7 +30,7 @@ jobs:
       - run: dockitchen check-replay
       - name: Show each template
         run: for t in templates/*/; do dockitchen template show "$(basename "$t")"; done
-      - run: dockitchen canvases
+      - run: dockitchen canvases rebuild
       - run: dockitchen library
       - name: Pack tests
         working-directory: org/dockitchen-labs
