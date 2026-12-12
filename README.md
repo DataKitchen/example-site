@@ -30,6 +30,24 @@ or draft the brief-only answer page.
 | `release-notes-larder-1-4` | Mid-review: one review round, with its review points open to pick |
 | `answer-run-larder-in-ci` | Brief only: ready to draft |
 
+## How these documents were made
+
+`tools/record.sh` made all three, from the briefs in `tools/briefs/` (one YAML file of template inputs per
+document), with one commit per action. It ran these commands and made 16 model calls in all:
+
+| Document | Commands | Model calls |
+|---|---|---|
+| `answer-what-larder-checks` | `new --template answer-page --inputs-file`, `add draft`, `run` (the draft, review round 1, the meta-review and its apply step), `add review --after <apply step> --reviewers ...`, `run` (round 2), `add publish --publisher site_page --set section=answers --set slug=what-does-larder-check --set date=2026-12-12`, `publish` | 6 + 5 |
+| `release-notes-larder-1-4` | `new --template release-notes --inputs-file`, `add draft`, `run` (the draft and review round 1; the template's meta-review is off), `meta-review` (the picks are written to `meta/`, not applied) | 4 + 1 |
+| `answer-run-larder-in-ci` | `new --template answer-page --inputs-file` | 0 |
+
+The two templates are in `templates/`. `answer-page` extends the pack's `answer-base`; `release-notes` stands
+alone. `dockitchen template show <name>` prints what each one asks for and costs.
+
+To try the script without a model, run it in a fresh clone under `$TMPDIR` with the fake backend:
+`tools/record.sh --fake <answers.json>`, where the file is a JSON list of canned answers in call order. It stops
+before a step that would take it past 25 model calls.
+
 ## What is where
 
 | Path | What it holds |
@@ -37,6 +55,7 @@ or draft the brief-only answer page.
 | `dockitchen.workspace.yaml` | The workspace settings. It names the pack and the site folder. |
 | `org/dockitchen-labs/` | The organization pack: the house style (also the writer's voice), three reviewers, the meta-reviewer, the house rules and Larder fact sheet, and the site publisher. See its README. |
 | `templates/` | The templates the documents are made from. |
+| `tools/` | `record.sh`, which made the documents, and the briefs it made them from. |
 | `docs/` | One folder per document, with its full history. |
 | `site/` | The example website, as Markdown pages the publisher writes. |
 

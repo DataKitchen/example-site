@@ -1,0 +1,25 @@
+# A Larder answer page for the example website. It extends the pack's answer-base and changes only what differs:
+# the brief takes a free-text brief and links, the shape asks for the Answer and the FAQ, and the meta-reviewer
+# applies its picks on its own. The base's `reader` and `facts` inputs carry through (extends merges inputs).
+name: answer-page
+label: Larder answer page
+description: One question a Larder user asks, answered on the DocKitchen Labs website.
+version: 1
+extends: answer-base
+inputs:
+  - {key: question, label: The question the page answers, type: line, required: true, ends_with: "?"}
+  - {key: brief, label: What the answer must cover, type: text, required: true}
+  - {key: links, label: Pages on the example site the answer may link to, type: list}
+brief: brief.md
+include: [_shared/labs.md]
+rules:
+  - The first sentence of the Answer names Larder.
+  - Use only facts from the brief and _shared/labs.md.
+shape:
+  required: [section:answer, section:faq]
+  checks: [answer-words, faq-last]
+  guidance: shape.md
+review:
+  panel: [business-reader, technical-reader, editor]
+  meta: {auto: true, max_picks: 5}
+destinations: [labs-site]

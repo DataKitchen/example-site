@@ -1,0 +1,14 @@
+# Inputs for `dockitchen new answer-what-larder-checks --template answer-page --inputs-file <this file>`.
+# Every fact here is on the Larder fact sheet (org/dockitchen-labs/templates/_shared/labs.md).
+question: What does Larder check in a runbook?
+reader: >-
+  Someone who keeps a team's runbooks and wants to know what a passing Larder check proves before they rely on it.
+  They know the shell and Markdown and have not run Larder yet.
+brief: |-
+  - A runbook, for Larder, is a Markdown file: each `##` heading is a step, and the shell code blocks under it are the step's commands.
+  - Larder runs each step's commands in order, in a sandbox: a throwaway container started for that runbook and removed after it.
+  - A step fails when a command exits with a code other than 0. Larder stops that runbook at the first failing step and moves on.
+  - For each failing step it reports the file, the step heading, the command, its exit code and the last 20 lines of output.
+  - It skips code blocks marked `manual`.
+  - What it does not check: it does not fix runbooks, does not check the prose, and does not tell you whether a step that passed did the right thing. A passing check means every command ran and exited 0.
+  - How to run it: `pipx install larder`, then `larder check runbooks/`.

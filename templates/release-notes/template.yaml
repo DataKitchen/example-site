@@ -1,0 +1,21 @@
+# Release notes for one Larder version. Never published to the site (the labs-site destination takes answer pages
+# only). The meta-reviewer does not run on its own: a review round stops with its points open, for a person (or
+# `dockitchen meta-review`) to pick.
+name: release-notes
+label: Larder release notes
+description: What changed in one Larder version and how to upgrade, for the people who run it.
+version: 1
+inputs:
+  - {key: version, label: The Larder version, type: line, required: true}
+  - {key: changes, label: "The changes, from the fact sheet", type: text, required: true}
+brief: brief.md
+include: [_shared/labs.md]
+rules:
+  - The first sentence names Larder and the version.
+  - Use only facts from the brief and _shared/labs.md.
+shape:
+  required: [section:highlights, section:upgrade]
+  guidance: shape.md
+review:
+  panel: [business-reader, technical-reader, editor]
+  meta: {auto: false}
