@@ -16,7 +16,7 @@ rules:
   - The first sentence of the Answer names Larder.
   - Use only facts from the brief and _shared/labs.md.
 shape:
-  required: [section:answer, section:faq]
+  required: [section:answer, section:faq, section:pricing]
   checks: [answer-words, faq-last]
   guidance: shape.md
 review:
