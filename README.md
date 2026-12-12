@@ -43,7 +43,33 @@ document), with one commit per action. It ran these commands and made 16 model c
 
 The answer's publish step was recorded with `--publisher site_page`, a publisher the pack had then. The pack now
 uses the product's `website` destination, and `record.sh` says `--publisher website`; the recorded step is left as it
-was, because nothing is re-recorded and a replay never runs a publish step.
+was, because nothing is re-recorded and a replay never runs a publish step. The page on the site now comes from a
+later publish through the pack's `labs-site` destination (see "Publishing" below), which adds its `description`.
+
+## Template tests
+
+Each template has a test case made from a recorded document: `templates/<template>/tests/<doc>/` holds the inputs and
+the approved output. `dockitchen test --all` checks every case with no model: the case's inputs must still fit the
+template and the approved output must still have the shape the template asks for. A template change that breaks
+either fails the test, so `ci.yml` runs the tests on every push and pull request, on Linux, macOS and Windows.
+
+```sh
+dockitchen test --all                  # 2 cases, 0 failed
+dockitchen site check                  # each page on the site matches its document's published version
+```
+
+## Publishing
+
+`labs-site` runs from the publish queue. Anyone can ask for a page; the publish workflow makes it:
+
+```sh
+dockitchen publish-queue request answer-what-larder-checks labs-site --by labs --set slug=what-does-larder-check
+git add docs && git commit -m "Request: publish answer-what-larder-checks" && git push
+```
+
+`.github/workflows/publish.yml` runs when a push adds a request, once a day, and by hand. It runs
+`dockitchen publish --pending` through the DocKitchen Action, which writes the page into `site/`, records the result
+in the request file and pushes one commit per request (`Publish <doc> step <id>, requested by <who>`).
 
 The two templates are in `templates/`. `answer-page` extends the pack's `answer-base`; `release-notes` stands
 alone. `dockitchen template show <name>` prints what each one asks for and costs.
