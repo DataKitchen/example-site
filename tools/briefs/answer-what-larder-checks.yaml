@@ -4,6 +4,11 @@ question: What does Larder check in a runbook?
 reader: >-
   Someone who keeps a team's runbooks and wants to know what a passing Larder check proves before they rely on it.
   They know the shell and Markdown and have not run Larder yet.
+facts:
+  - "`pipx install larder`"
+  - "`larder check runbooks/`"
+  - A step fails on an exit code other than 0
+  - The report shows the last 20 lines of a failing command's output
 brief: |-
   - A runbook, for Larder, is a Markdown file: each `##` heading is a step, and the shell code blocks under it are the step's commands.
   - Larder runs each step's commands in order, in a sandbox: a throwaway container started for that runbook and removed after it.

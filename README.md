@@ -33,20 +33,22 @@ or draft the brief-only answer page.
 ## How these documents were made
 
 `tools/record.sh` made all three, from the briefs in `tools/briefs/` (one YAML file of template inputs per
-document), with one commit per action. It ran these commands and made 16 model calls in all:
+document), with one commit per action. It ran these commands and made about 16 model calls in all (the exact
+counts are filled in after the recording):
 
 | Document | Commands | Model calls |
 |---|---|---|
-| `answer-what-larder-checks` | `new --template answer-page --inputs-file`, `add draft`, `run` (the draft, review round 1, the meta-review and its apply step), `add review --after <apply step> --reviewers ...`, `run` (round 2), `add publish --publisher site_page --set section=answers --set slug=what-does-larder-check --set date=2026-12-12`, `publish` | 6 + 5 |
-| `release-notes-larder-1-4` | `new --template release-notes --inputs-file`, `add draft`, `run` (the draft and review round 1; the template's meta-review is off), `meta-review` (the picks are written to `meta/`, not applied) | 4 + 1 |
+| `answer-what-larder-checks` | `new --template answer-page --inputs-file`, `add draft`, `run` (the draft, review round 1, the meta-review and its apply step), `add review --after <apply step> --reviewers ...`, `run` (round 2), `add publish --publisher site_page --set section=answers --set slug=what-does-larder-check --set date=2026-12-12`, `publish` | about 6 + 5 |
+| `release-notes-larder-1-4` | `new --template release-notes --inputs-file`, `add draft`, `run` (the draft and review round 1; the template's meta-review is off), `meta-review` (the picks are written to `meta/`, not applied) | about 4 + 1 |
 | `answer-run-larder-in-ci` | `new --template answer-page --inputs-file` | 0 |
 
 The two templates are in `templates/`. `answer-page` extends the pack's `answer-base`; `release-notes` stands
 alone. `dockitchen template show <name>` prints what each one asks for and costs.
 
-To try the script without a model, run it in a fresh clone under `$TMPDIR` with the fake backend:
-`tools/record.sh --fake <answers.json>`, where the file is a JSON list of canned answers in call order. It stops
-before a step that would take it past 25 model calls.
+To try the script without a model, clone this repo into a folder under `$TMPDIR` (or `/tmp`) and run it there
+with the fake backend: `tools/record.sh --fake tools/fake-answers.json`. The file is a JSON list of canned
+answers, in call order, written from the Larder fact sheet. The script stops before a step that would take it past
+25 model calls, and with `--fake` a `claude` on PATH only refuses, so nothing reaches a real model.
 
 ## What is where
 

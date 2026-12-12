@@ -8,7 +8,10 @@ Write a page for the DocKitchen Labs website that answers one question about Lar
 
 {brief}
 
-**Pages it may link to:** {links}
+**Facts to use:** {facts}
 
-Open on the problem the reader has, then answer it. Use only the brief and the Larder fact sheet below. If a fact is
-missing, leave a bracketed slot such as `[fact needed: ...]` instead of making one up.
+**Pages it may link to (if any):** {links}
+
+In the Answer, name Larder first and answer the reader's problem directly. Use only the brief, the facts above and
+the Larder fact sheet below. If a fact is missing, leave a bracketed slot such as `[fact needed: ...]` instead of
+making one up.

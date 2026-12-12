@@ -4,6 +4,11 @@ question: How do I run Larder in CI?
 reader: >-
   Someone who already runs Larder on their laptop and wants a broken runbook to fail the build. They can edit their
   CI configuration.
+facts:
+  - "`larder check runbooks/`"
+  - "`larder check --changed` (since Larder 1.4)"
+  - "`--format junit` writes `larder-report.xml` (since Larder 1.4)"
+  - Exit code 1 fails the job; exit code 2 is a usage error
 brief: |-
   - In CI, run `larder check runbooks/` as a job step. Exit code 1 fails the job, so a broken runbook fails the build. Exit code 2 is a usage error (a bad flag, or no Docker or Podman found).
   - The CI machine needs Python 3.10 or later and Docker or Podman for the sandbox. Install with `pipx install larder`.
