@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DOCKITCHEN_REF: v0.0.9
+  DOCKITCHEN_REF: b50ddc5bbe020a57fcce83c5511fb691b46daaa7
 
 jobs:
   pages:
@@ -37,10 +37,7 @@ jobs:
         run: uv tool install "git+https://github.com/DataKitchen/dockitchen.git@${DOCKITCHEN_REF}"
       - run: dockitchen library
       - name: Build _site
-        run: >-
-          uv run --no-project --with markdown==3.7 --with pyyaml==6.0.2
-          --with "git+https://github.com/DataKitchen/dockitchen.git@${DOCKITCHEN_REF}"
-          python org/dockitchen-labs/tools/build_site.py --library .dockitchen/library --check-published docs
+        run: dockitchen site build --library .dockitchen/library
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

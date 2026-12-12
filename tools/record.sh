@@ -118,7 +118,7 @@ done_calls "$D round 2"
 [ "$(count "$D" apply-review)" = 2 ] || {
   echo "record.sh: the round 2 meta-review picked no points, so there is no apply step to publish; stopping" >&2; exit 1; }
 commit "Review round 2: $D" "docs/$D"
-out=$(add "$D" publish --publisher site_page \
+out=$(add "$D" publish --publisher website \
   --set section=answers --set slug=what-does-larder-check --set date=2026-12-12)
 pub=$(step_id "$out"); must "$pub" "$D publish"
 dockitchen publish "$D" "$pub"

@@ -41,6 +41,10 @@ document), with one commit per action. It ran these commands and made 16 model c
 | `release-notes-larder-1-4` | `new --template release-notes --inputs-file`, `add draft`, `run` (the draft and review round 1; the template's meta-review is off), `meta-review` (the picks are written to `meta/`, not applied) | 4 + 1 = 5 |
 | `answer-run-larder-in-ci` | `new --template answer-page --inputs-file` | 0 |
 
+The answer's publish step was recorded with `--publisher site_page`, a publisher the pack had then. The pack now
+uses the product's `website` destination, and `record.sh` says `--publisher website`; the recorded step is left as it
+was, because nothing is re-recorded and a replay never runs a publish step.
+
 The two templates are in `templates/`. `answer-page` extends the pack's `answer-base`; `release-notes` stands
 alone. `dockitchen template show <name>` prints what each one asks for and costs.
 
@@ -54,11 +58,11 @@ answers, in call order, written from the Larder fact sheet. The script stops bef
 | Path | What it holds |
 |---|---|
 | `dockitchen.workspace.yaml` | The workspace settings. It names the pack and the site folder. |
-| `org/dockitchen-labs/` | The organization pack: the house style (also the writer's voice), three reviewers, the meta-reviewer, the house rules and Larder fact sheet, and the site publisher. See its README. |
+| `org/dockitchen-labs/` | The organization pack: the house style (also the writer's voice), three reviewers, the meta-reviewer, the house rules and Larder fact sheet, and the website destination's settings. See its README. |
 | `templates/` | The templates the documents are made from. |
 | `tools/` | `record.sh`, which made the documents, and the briefs it made them from. |
 | `docs/` | One folder per document, with its full history. |
-| `site/` | The example website, as Markdown pages the publisher writes. |
+| `site/` | The example website, as Markdown pages the `website` destination writes; `dockitchen site build` turns them into the site. |
 | `team-workspace/` | A second workspace that shares the pack by git instead of by folder. See below. |
 
 ## A second workspace that pins the pack

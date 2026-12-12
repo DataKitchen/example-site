@@ -9,7 +9,7 @@ permissions:
 
 env:
   # The dockitchen commit this workspace is replayed with (the product's examples branch).
-  DOCKITCHEN_REF: v0.0.9
+  DOCKITCHEN_REF: b50ddc5bbe020a57fcce83c5511fb691b46daaa7
 
 jobs:
   replay:
@@ -38,11 +38,8 @@ jobs:
       - name: Pack tests
         working-directory: org/dockitchen-labs
         run: uv run --with pytest --with "git+https://github.com/DataKitchen/dockitchen.git@${DOCKITCHEN_REF}" pytest -q
-      - name: Build the site and check the published pages
-        run: >-
-          uv run --no-project --with markdown==3.7 --with pyyaml==6.0.2
-          --with "git+https://github.com/DataKitchen/dockitchen.git@${DOCKITCHEN_REF}"
-          python org/dockitchen-labs/tools/build_site.py --library .dockitchen/library --check-published docs
+      - name: Build the site
+        run: dockitchen site build --library .dockitchen/library
       - name: First run (clone the example into a fresh home)
         run: |
           mkdir -p "$RUNNER_TEMP/home"

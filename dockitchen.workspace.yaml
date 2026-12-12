@@ -2,5 +2,5 @@
 # docs, templates and state use their defaults (docs/, templates/, .dockitchen/).
 requires: dockitchen>=0.0.9
 org: {name: dockitchen-labs, path: org/dockitchen-labs}   # the voice, reviewers, house rules and publisher
-site_repo: site          # the example website: Markdown pages the site_page publisher writes
+site_repo: site          # the example website: Markdown pages the website destination writes (site_dir defaults to site)
 git: {sync: manual}      # auto: pull before a change, push the change after it

@@ -1,7 +1,7 @@
 # The DocKitchen Labs organization pack
 
 An organization pack holds what every workspace of one company shares: the writing voice, the reviewers, the
-judge that picks review points, the shared parts of templates and the publishers. A workspace names it with one key
+judge that picks review points, the shared parts of templates and the destination settings. A workspace names it with one key
 in `dockitchen.workspace.yaml`:
 
 ```yaml
@@ -15,7 +15,7 @@ the pack's file of the same name.
 
 | Path | What it is |
 |---|---|
-| `dockitchen.org.yaml` | The pack settings: the default voice and meta-reviewer, the Library title, the labels the pages show, the publisher. |
+| `dockitchen.org.yaml` | The pack settings: the default voice and meta-reviewer, the Library title, the labels the pages show. |
 | `skills/writing-editor/SKILL.md` | The house style, as an Agent Skill. It is also the writer's voice: `defaults.voice: writers/writing-editor` resolves to this file. |
 | `skills/writing-editor/check.py` | The mechanical half of the house style: em dashes, banned words, AI sentence shapes, hedges and sentence-length stats. It reads its ban list out of `SKILL.md`. |
 | `personas/reviewers/business-reader.md` | Does the text say why this matters, what it costs and what to do next? |
@@ -23,7 +23,6 @@ the pack's file of the same name.
 | `personas/reviewers/editor.md` | A line editor in the tradition of Strunk and White's *The Elements of Style*. Where the book and the house style disagree, the house style wins. |
 | `personas/judges/meta-reviewer.md` | Reads the three reviews and picks the points worth applying. |
 | `templates/_shared/labs.md` | The house rules and the Larder fact sheet. Every template includes it, and drafts may use no other facts. |
-| `publishers/site_page.py` | Writes a published document to `site/<section>/<slug>.md`. |
 
 ## Check copy against the house style
 
