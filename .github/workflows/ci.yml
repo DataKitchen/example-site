@@ -9,7 +9,7 @@ permissions:
 
 env:
   # The dockitchen commit this workspace is replayed with (the product's examples branch).
-  DOCKITCHEN_REF: c2d5bc667bbb63105bddafa41a3a1ec015f3901e
+  DOCKITCHEN_REF: v0.0.10
 
 jobs:
   replay:
