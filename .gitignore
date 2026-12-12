@@ -1,0 +1,7 @@
+.dockitchen/
+docs/*/.state/
+docs/*/current.*
+docs/*/graph.md
+docs/*/flow/
+_site/
+__pycache__/

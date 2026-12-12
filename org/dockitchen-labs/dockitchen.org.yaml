@@ -1,0 +1,13 @@
+# The DocKitchen Labs organization pack: the voice, reviewers, judge, shared template parts and publisher that every
+# DocKitchen Labs workspace shares. It lives inside the workspace (org/dockitchen-labs), and the workspace names it:
+#   org: {name: dockitchen-labs, path: org/dockitchen-labs}
+# Paths below are relative to this folder. A pack never sets `venvs` or `site_repo`: they are paths on one machine.
+name: dockitchen-labs
+defaults:
+  voice: writers/writing-editor        # resolves to skills/writing-editor/SKILL.md: the house style is the voice
+  meta_review: {persona: judges/meta-reviewer, model: claude-opus-5-5}
+library_title: DocKitchen Labs Library
+reviewer_labels: {business-reader: business, technical-reader: technical, editor: editor}
+include_labels: {labs: DocKitchen Labs house rules}   # templates/_shared/labs.md: house rules and the Larder fact sheet
+title_words: {larder: Larder, ci: CI}
+publishers: {site_page: publishers/site_page.py}       # writes site/<section>/<slug>.md
