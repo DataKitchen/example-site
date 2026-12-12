@@ -54,3 +54,17 @@ def test_pack_defines_no_publisher():
     assert load_destination("labs-site")["settings"] == {"section": "answers"}
     from dockitchen.publishers import get_publisher
     assert get_publisher("website").name == "website"
+
+
+def test_larder_terms_plugin_passes_the_contract():
+    from dockitchen.testing.contract import check_step
+    assert check_step("larder-terms") == []
+
+
+def test_larder_terms_flags_banned_terms():
+    import sys
+    sys.path.insert(0, str(PACK / "plugins" / "larder-terms"))
+    from larder_terms import find
+    hits = find("Try Larder Pro today.\nLarder is fine.\n", ["larder pro"])
+    assert [h["quote"] for h in hits] == ["Try Larder Pro today."] and hits[0]["issue"] == "banned term: larder pro"
+    assert find("anything", []) == []

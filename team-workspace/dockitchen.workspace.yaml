@@ -2,4 +2,4 @@
 # own repo, DataKitchen/example-org, by commit; `dockitchen org fetch` checks that commit out into the user cache.
 # example-org is a copy of ../org/dockitchen-labs (tools/sync_example_org.sh), and CI checks the two match.
 requires: dockitchen>=0.0.9
-org: {name: dockitchen-labs, repo: https://github.com/DataKitchen/example-org.git, rev: 9cd00eaea882d0c2a8b0f4aa3a5ebec9f4dbced4}
+org: {name: dockitchen-labs, repo: https://github.com/DataKitchen/example-org.git, rev: be77fe107c3da9f2963decc707bb6b0c73682b5c}

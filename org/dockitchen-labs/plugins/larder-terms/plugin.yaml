@@ -1,0 +1,8 @@
+name: larder-terms
+api_version: 1
+kind: step
+description: Flag banned product terms (params.terms) as findings. The text is unchanged.
+owner: DocKitchen Labs
+command: ["{python}", "larder_terms.py"]
+files: [larder_terms.py]
+timeout: 60

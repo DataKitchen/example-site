@@ -9,7 +9,7 @@ permissions:
 
 env:
   # The dockitchen commit this workspace is replayed with (the product's examples branch).
-  DOCKITCHEN_REF: bdfda2301a879a9ca65e76a88bad1cf771db57ea
+  DOCKITCHEN_REF: 87a42e075e6c4ff9af2ec539006dc9caf0dc3c7c
   # CI replays recorded answers and never calls a model; with the fake writer `doctor` needs no claude CLI.
   WRITER_BACKEND: fake
 
@@ -32,6 +32,8 @@ jobs:
       - name: Install dockitchen
         run: uv tool install "git+https://github.com/DataKitchen/dockitchen.git@${DOCKITCHEN_REF}"
       - run: dockitchen doctor
+      - name: Check the pack's outside plugin
+        run: dockitchen plugin check larder-terms
       - run: dockitchen check-replay
       - name: Show each template
         run: for t in templates/*/; do dockitchen template show "$(basename "$t")"; done

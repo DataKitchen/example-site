@@ -10,3 +10,4 @@ library_title: DocKitchen Labs Library
 reviewer_labels: {business-reader: business, technical-reader: technical, editor: editor}
 include_labels: {labs: DocKitchen Labs house rules}   # templates/_shared/labs.md: house rules and the Larder fact sheet
 title_words: {larder: Larder, ci: CI}
+plugins: {larder-terms: plugins/larder-terms/plugin.yaml}
