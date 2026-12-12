@@ -44,6 +44,7 @@ jobs:
       - name: Check the pack's outside plugin
         run: dockitchen plugin check larder-terms
       - run: dockitchen check-replay
+      - run: dockitchen site check
       - name: Show each template
         run: for t in templates/*/; do dockitchen template show "$(basename "$t")"; done
       - run: dockitchen canvases rebuild
