@@ -1,0 +1,7 @@
+from: release-notes-larder-1-4
+step: s261212014022-labs
+template_version: 1
+added: '2026-12-12T12:18:54-05:00'
+draft_note: Draft it.
+checks:
+  voice: none

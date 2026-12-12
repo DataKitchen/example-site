@@ -1,0 +1,26 @@
+version: '1.4'
+changes: 'Released 2026-12-10.
+
+  - `larder check --changed` checks only the runbooks that changed since the main
+  branch (`origin/main` by default; `--base <ref>` picks another ref).
+
+  - `--format junit` writes a JUnit XML report (`larder-report.xml`, or the path given
+  with `--output`). The default format is still plain text.
+
+  - Step timeouts: `timeout=<seconds>` in a code block''s info string. The default
+  is now 300 seconds per step; a step that runs longer fails and is reported as timed
+  out. `--timeout <seconds>` sets the limit for a whole run; `0` turns it off.
+
+  - `--env-file <path>` passes the variables in a file into the sandbox. Their values
+  never appear in the report.
+
+  - Fixed: a command''s last output line no longer runs into the next line of the
+  report when the output did not end with a newline.
+
+  - Upgrade: `pipx upgrade larder`.
+
+  - Upgrade note: a step that takes longer than 300 seconds now fails. Set `timeout=`
+  on its code block, or run with `--timeout 0`.
+
+  - Upgrade note: Larder 1.4 needs Python 3.10 or later. Larder 1.3 ran on Python
+  3.9.'
