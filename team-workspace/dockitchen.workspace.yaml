@@ -1,0 +1,5 @@
+# The second DocKitchen Labs workspace: a team that shares the pack but not this repo's folder. It pins the pack's
+# own repo, DataKitchen/example-org, by commit; `dockitchen org fetch` checks that commit out into the user cache.
+# example-org is a copy of ../org/dockitchen-labs (tools/sync_example_org.sh), and CI checks the two match.
+requires: dockitchen>=0.0.9
+org: {name: dockitchen-labs, repo: https://github.com/DataKitchen/example-org.git, rev: a797fb6c7c0e98477769e2247ba88860cb5d8640}

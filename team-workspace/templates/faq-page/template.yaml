@@ -1,0 +1,8 @@
+# A short FAQ answer. It extends the pack's answer-base and adds one rule: the answer stays short.
+name: faq-page
+label: FAQ page
+description: One question a Larder user asks, answered in a short FAQ entry.
+version: 1
+extends: answer-base
+rules:
+  - "Answer in at most 150 words."

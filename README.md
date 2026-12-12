@@ -59,6 +59,26 @@ answers, in call order, written from the Larder fact sheet. The script stops bef
 | `tools/` | `record.sh`, which made the documents, and the briefs it made them from. |
 | `docs/` | One folder per document, with its full history. |
 | `site/` | The example website, as Markdown pages the publisher writes. |
+| `team-workspace/` | A second workspace that shares the pack by git instead of by folder. See below. |
+
+## A second workspace that pins the pack
+
+A company's other teams don't copy the pack into their repos. They pin its own git repo by commit.
+`team-workspace/` shows how: its `dockitchen.workspace.yaml` names
+[DataKitchen/example-org](https://github.com/DataKitchen/example-org), a standalone copy of `org/dockitchen-labs/`,
+with `org: {name: dockitchen-labs, repo: ..., rev: <commit>}`. Its one template, `faq-page`, extends the pack's
+`answer-base` and adds one rule.
+
+```sh
+dockitchen --workspace team-workspace org fetch          # check the pinned commit out into ~/.cache/dockitchen
+dockitchen --workspace team-workspace doctor             # org dockitchen-labs @ <commit> ok
+dockitchen --workspace team-workspace template show faq-page
+```
+
+A pack change goes one way: edit `org/dockitchen-labs/`, run `tools/sync_example_org.sh` to copy it to example-org
+and commit it there (it prints the new commit), push example-org, then run `dockitchen org update --rev <commit>` in
+`team-workspace/` to pin it. CI's `same-pack` job fetches the pinned commit and fails when it differs from
+`org/dockitchen-labs/`.
 
 ## Make it yours
 

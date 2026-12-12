@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 env:
   # The dockitchen commit this workspace is replayed with (the product's examples branch).
   DOCKITCHEN_REF: 1d8198b621aa7206cc664358ab0a3a6debfee336
@@ -66,3 +69,37 @@ jobs:
         env:
           DOCKITCHEN_LEAK_WORDS: ${{ secrets.DOCKITCHEN_LEAK_WORDS }}
         run: dockitchen leaks . --history
+
+  same-pack:
+    # team-workspace pins DataKitchen/example-org by commit; that commit must be the same pack as org/dockitchen-labs.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: |
+            ${{ secrets.DOCKITCHEN_DEPLOY_KEY }}
+            ${{ secrets.EXAMPLE_ORG_DEPLOY_KEY }}
+      - uses: astral-sh/setup-uv@v6
+      - name: Install dockitchen
+        run: uv tool install "git+https://github.com/DataKitchen/dockitchen.git@${DOCKITCHEN_REF}"
+      - name: Fetch the pinned pack
+        run: dockitchen --workspace team-workspace org fetch
+      - name: The pinned pack is org/dockitchen-labs
+        run: |
+          root=$(dockitchen --workspace team-workspace org status --json | python3 -c 'import json, sys; print(json.load(sys.stdin)["root"])')
+          diff -r -x .git -x LICENSE -x .leaks-allow -x .github -x __pycache__ -x .dockitchen-checkout "$root" org/dockitchen-labs
+          echo "same pack: $root"
+      - run: dockitchen --workspace team-workspace doctor
+      - name: faq-page extends the pack's answer-base
+        run: |
+          dockitchen --workspace team-workspace template show faq-page --json | python3 -c '
+          import json, sys
+          d = json.load(sys.stdin)
+          t = d["template"]
+          assert d["extends"] == "answer-base", d["extends"]
+          assert [i["key"] for i in t["inputs"]] == ["question", "reader", "facts"], t["inputs"]
+          assert t["shape"]["required"] == ["title-question", "section:answer", "section:faq"], t["shape"]
+          assert t["rules"] == ["Answer in at most 150 words."], t["rules"]
+          print("faq-page: extends answer-base, inherits its inputs and shape, adds 1 rule")
+          '
