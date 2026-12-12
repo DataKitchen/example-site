@@ -1,0 +1,13 @@
+lock: 1
+template:
+  name: answer-page
+  version: 1
+  snapshot: recipe/template
+  hash: bae16f0576b0
+personas:
+  reviewers/business-reader: f1919911b66e
+  reviewers/editor: 3ecf997472aa
+  reviewers/technical-reader: b18a41cbc6f7
+destinations:
+  labs-site: 907ca9d0d839
+saved_with: dockitchen 0.0.9

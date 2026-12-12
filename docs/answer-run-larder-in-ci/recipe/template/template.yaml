@@ -1,0 +1,51 @@
+name: answer-page
+label: Larder answer page
+description: One question a Larder user asks, answered on the DocKitchen Labs website.
+version: 1
+kind:
+  type: answer
+inputs:
+- key: question
+  label: The question the page answers
+  type: line
+  required: true
+  ends_with: '?'
+- key: reader
+  label: Who asks it and what they already know
+  type: text
+  required: true
+- key: facts
+  label: Facts the answer must use (versions, commands, numbers)
+  type: list
+- key: brief
+  label: What the answer must cover
+  type: text
+  required: true
+- key: links
+  label: Pages on the example site the answer may link to
+  type: list
+brief: answer-page/brief.md
+include:
+- _shared/labs.md
+shape:
+  required:
+  - section:answer
+  - section:faq
+  checks:
+  - answer-words
+  - faq-last
+  guidance: answer-page/shape.md
+review:
+  panel:
+  - business-reader
+  - technical-reader
+  - editor
+  meta:
+    auto: true
+    max_picks: 5
+destinations:
+- name: labs-site
+extends: answer-base
+rules:
+- The first sentence of the Answer names Larder.
+- Use only facts from the brief and _shared/labs.md.
