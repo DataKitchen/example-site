@@ -1,0 +1,13 @@
+# Test-only: this is the DocKitchen Labs pack inside the example workspace (a `path:` pack, read from its folder),
+# not an installed package. This file lets `pytest` run from the pack root.
+[project]
+name = "dockitchen-labs-pack"
+version = "0.0.9"
+description = "DocKitchen Labs organization pack (tests only; not a package)"
+requires-python = ">=3.10"
+# dockitchen itself is added by the test command (`uv run --with <dockitchen ref>`): a git ref in CI.
+dependencies = ["markdown==3.7", "pyyaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

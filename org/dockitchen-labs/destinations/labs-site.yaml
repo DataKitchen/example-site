@@ -1,0 +1,7 @@
+name: labs-site
+label: DocKitchen Labs website
+description: "A page on the example website: a Markdown file in the workspace's site_repo, committed by a person"
+runs: claude-session
+how: site_page
+settings: {section: answers}
+requires: [section:answer]
