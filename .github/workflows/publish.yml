@@ -19,7 +19,7 @@ concurrency:
 
 env:
   # The dockitchen commit the requests are published with (the same as ci.yml's).
-  DOCKITCHEN_REF: v0.1.0
+  DOCKITCHEN_REF: v0.1.1
 
 jobs:
   publish:
