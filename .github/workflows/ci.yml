@@ -9,7 +9,9 @@ permissions:
 
 env:
   # The dockitchen commit this workspace is replayed with (the product's step-2-3 branch until 0.0.11).
-  DOCKITCHEN_REF: v0.1.1
+  DOCKITCHEN_REF: v0.2.0
+  # CI checks this repo's own code, so it runs without asking (DocKitchen 0.2.0 trust gate).
+  DOCKITCHEN_TRUST: "all"
 
 defaults:
   run:

@@ -13,7 +13,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DOCKITCHEN_REF: v0.1.1
+  DOCKITCHEN_REF: v0.2.0
+  # CI checks this repo's own code, so it runs without asking (DocKitchen 0.2.0 trust gate).
+  DOCKITCHEN_TRUST: "all"
 
 jobs:
   pages:
