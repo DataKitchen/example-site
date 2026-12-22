@@ -6,7 +6,7 @@ version = "0.0.9"
 description = "DocKitchen Labs organization pack (tests only; not a package)"
 requires-python = ">=3.10"
 # dockitchen itself is added by the test command (`uv run --with <dockitchen ref>`): a git ref in CI.
-dependencies = ["markdown==3.7", "pyyaml==6.0.2"]
+dependencies = ["markdown==3.8.1", "pyyaml==6.0.2"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
