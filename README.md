@@ -15,9 +15,14 @@ dockitchen clone example-site          # into ~/example-site
 cd ~/example-site
 dockitchen doctor                      # git, the version this workspace needs, the settings
 dockitchen status <doc>                # a document's steps and what is current
+dockitchen trust approve org/dockitchen-labs/skills/writing-editor/check.py   # read it, then answer y
 dockitchen check-replay                # replay every recorded run with no model
 dockitchen library                     # build the Library page of all the documents
 ```
+
+The example has a check script of its own, and code asks before it runs. Read it and approve it with the
+`dockitchen trust approve` line above. Until you do, `dockitchen check-replay` reports differences and says
+`unapproved code`.
 
 Then connect a model (`dockitchen doctor` says what is missing), pick the open review points on the release notes,
 or draft the brief-only answer page.
